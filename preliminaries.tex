@@ -1,0 +1,74 @@
+
+\documentclass{article}
+\def\withcolors{1}
+\def\withnotes{1}
+
+\usepackage{ccanonne}
+\usetikzlibrary{arrows.meta}
+\usepackage{booktabs}
+\addbibresource{references.bib}
+
+\title{Day 1}
+\date{July 2026}
+
+\begin{document}
+\maketitle
+
+\newcommand{\arthur}{Arthur\xspace}
+\newcommand{\merlin}{Merlin\xspace}
+\newcommand{\prover}{P\xspace}
+\newcommand{\verifier}{V\xspace}
+\newcommand{\aiquestion}[1]{\scolor{[question?: #1]}}
+\newcommand{\aianswer}[1]{\acolor{[aianswer: #1]}}
+\newcommand{\BPP}{\mathbf{BPP\xspace}}
+\newcommand{\IP}{\mathbf{IP\xspace}}
+\newcommand{\MA}{\mathbf{MA\xspace}}
+\newcommand{\AM}{\mathbf{AM\xspace}}
+\newcommand{\PPT}{\mathbf{PPT\xspace}}
+\newcommand{\ID}{\mathbf{ID\xspace}}
+\newcommand{\bit}{\{0,1\}\xspace}
+\newcommand{\SuppSize}{\mathsf{SuppSize\xspace}}
+\newcommand{\distlone}[2]{\ensuremath{\mid\mid #1{-}#2 \mid\mid_1}}
+\newcommand{\argmin}{\mathop{\mathrm{argmin}}}
+
+\tableofcontents
+
+
+A complexity class is a set of functions computed in given resource bounds. A decision problem is a langauge $L$, equiv. the function $f_L$. $M$ is a machine that solves the decision problem $x \in L \subseteq \bit^\ast$. $M$ decides if it computes a boolean function $f_L : \bit^\ast \to \bit$ where $f_L(x) = 1$ if $x \in L$
+
+\begin{definition}[Deterministic Time]
+    $T : \N \to \N$ is a function, a language $L$ is in $DTIME(T(n))$$\iff \exists M$ running in time $c \cdot T(n)$ for some constant $c$ that decides $L$. 
+\end{definition}
+It's deterministic, meaning for every input $x$, the machine $M$ has a one computation path. 
+
+\begin{definition}[Class P]
+\textbf{P} = $\bigcup_{c \geq 1 \N} DTIME(n^c)$. this means the class $P$ is a union  languages that $M$ can decide in polynomial time. The notation, $DTIME(n^c)$ = all languages decidable in time $\bigO{n^c}$ i.e., machine runs in time $\leq k\cdot n^c$. 
+\end{definition}
+Remember, a polynomial in $n$ is a sum of the terms $n^0, n^1, \ldots, n^c$ and $\bigO{n^c}$ absorbs lower terms. 
+
+
+\begin{definition}[Class NP]
+    A language $L \in \bit^\ast$ is in NP $\exists poly. p : \N \to \N$ and a polynomial time verifier $M$ such that 
+    \[\forall x \in \bit^\ast, \quad x \in L \iff \exists u \in \bit^{p(|x|)} s.t. M(x,u) = 1\]
+\end{definition}
+If $x \in L, u \in \bit^{p(|x|)}$ is a witness or certificate for $x$, $u$ is a witness for $x$.
+
+\begin{claim}
+$P \subseteq NP$
+\end{claim}
+
+\begin{proof}
+    Suppose $L \in P$, there is a poly-time decider $M'$, meaning, $x \in L \iff M'(x) = 1$. To show $L \in NP$, let $p(n) = 0 \forall n$ to enforce the cerificate to have length 0, and set $M(x,u)\eqdef M'(x)$ so that $M$ ignores $u$ and runs $M'$ on $x$. 
+    Since $|u|=0, u = \varepsilon$, the $NP$ language is 
+    \[x \in L \iff \exists u \in \bit^0 s.t. M(x,u) = 1 \iff M(x, \varepsilon) = 1 \iff M'(x) = 1\]
+\end{proof}
+
+
+
+\newpage
+\printbibliography
+
+
+
+
+\end{document}

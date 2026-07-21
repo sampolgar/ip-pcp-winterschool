@@ -40,6 +40,30 @@
 \newpage
 \printbibliography
 
+\section{Morning}
+
+\paragraph{Probabilistic Algorithms}
+
+\begin{definition}[Probabilistic Algorithms]
+    A probabilistic decision algorithm is an algorithm $A$ which on input $x$ and a sequence $r \in \bit^{p(|x|)}$, runs in time $q(|x|)$ and is correct with high probability: 
+    \[\forall x, \quad \Pr_{r\sim\bit^{p(|x|)}} \left[A(x;r) = correct \right] \geq \frac{2}{3} \]
+    Where $p,q$ are two fixed polynomials.
+\end{definition}
+
+\paragraph{Explanations}
+The sequence $r \in \bit^{p(|x|)}$ is a random string of bits, also called $A$'s random coins or random tape. Running in time $p(|x|)$ means that the algorithm runs in time polynomial in the length of the input. The probability is taken over the random string $r$ means that we consider all possible random strings of length $p(|x|)$. Having success probability at least $2/3$ means $A$ is correct with high probability, $2/3$ could be $1/2 + \varepsilon$ for any $\varepsilon > 0$.
+Why do we specify $p,q$ as polynomials? Because we want to restrict the amount of randomness $(r \in \bit^{p(|x|)})$ and time $q(|x|)$ used by the algorithm to be polynomial in the size of the input. Polynomial = efficient. 
+
+\paragraph{Randomized Complexity Classes}
+
+\paragraph{Randomized Complexity Classes, tools and examples}
+
+
+\section{Afternoon}
+
+\paragraph{Interactive (and randomized) complexity classes}
+\paragraph{Interactive complexity classes, tools and examples}
+\paragraph{Interactive (and randomized) complexity classes}
 
 
 
