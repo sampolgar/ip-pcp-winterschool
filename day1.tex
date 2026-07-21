@@ -1,0 +1,46 @@
+
+\documentclass{article}
+\def\withcolors{1}
+\def\withnotes{1}
+
+\usepackage{ccanonne}
+\usetikzlibrary{arrows.meta}
+% \usepackage{palatino}
+% \usepackage{enumitem}
+\usepackage{booktabs}
+% \usepackage{texmacs}
+\addbibresource{references.bib}
+
+\title{Day 1}
+\date{July 2026}
+
+\begin{document}
+\maketitle
+
+\newcommand{\arthur}{Arthur\xspace}
+\newcommand{\merlin}{Merlin\xspace}
+\newcommand{\prover}{P\xspace}
+\newcommand{\verifier}{V\xspace}
+\newcommand{\aiquestion}[1]{\scolor{[question?: #1]}}
+\newcommand{\aianswer}[1]{\acolor{[aianswer: #1]}}
+\newcommand{\BPP}{\mathbf{BPP\xspace}}
+\newcommand{\IP}{\mathbf{IP\xspace}}
+\newcommand{\MA}{\mathbf{MA\xspace}}
+\newcommand{\AM}{\mathbf{AM\xspace}}
+\newcommand{\PPT}{\mathbf{PPT\xspace}}
+\newcommand{\ID}{\mathbf{ID\xspace}}
+\newcommand{\bit}{\{0,1\}\xspace}
+\newcommand{\SuppSize}{\mathsf{SuppSize\xspace}}
+\newcommand{\distlone}[2]{\ensuremath{\mid\mid #1{-}#2 \mid\mid_1}}
+\newcommand{\argmin}{\mathop{\mathrm{argmin}}}
+
+\tableofcontents
+
+
+\newpage
+\printbibliography
+
+
+
+
+\end{document}
